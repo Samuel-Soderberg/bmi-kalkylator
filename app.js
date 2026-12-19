@@ -11,9 +11,9 @@ const CATEGORIES = [
   { id: 'undervikt',  label: 'Undervikt',       color: '#3B82F6', min: MIN_BMI, max: 18.5 },
   { id: 'normalvikt', label: 'Normalvikt',      color: '#22C55E', min: 18.5,    max: 25.0 },
   { id: 'overvikt',   label: 'Övervikt',        color: '#F59E0B', min: 25.0,    max: 30.0 },
-  { id: 'fetma1',     label: 'Fetma klass I',   color: '#F97316', min: 30.0,    max: 35.0 },
-  { id: 'fetma2',     label: 'Fetma klass II',  color: '#EF4444', min: 35.0,    max: 40.0 },
-  { id: 'fetma3',     label: 'Fetma klass III', color: '#991B1B', min: 40.0,    max: MAX_BMI }
+  { id: 'fetma1',     label: 'Obesitas klass I',   color: '#F97316', min: 30.0,    max: 35.0 },
+  { id: 'fetma2',     label: 'Obesitas klass II',  color: '#EF4444', min: 35.0,    max: 40.0 },
+  { id: 'fetma3',     label: 'Obesitas klass III', color: '#991B1B', min: 40.0,    max: MAX_BMI }
 ];
 
 /**
