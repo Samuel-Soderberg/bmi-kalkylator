@@ -1,0 +1,339 @@
+/* Material Design 3 Tokens — Light Default */
+:root {
+  --md-sys-color-surface: #FEF7FF;
+  --md-sys-color-surface-container: #FFFFFF;
+  --md-sys-color-surface-container-highest: #E6E0E9;
+  --md-sys-color-on-surface: #1D1B20;
+  --md-sys-color-on-surface-variant: #49454F;
+  --md-sys-color-outline: #79747E;
+  --md-sys-color-outline-variant: #CAC4D0;
+  --md-sys-color-primary: #6750A4;
+
+  --md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 6px 2px rgba(0, 0, 0, 0.05);
+  --md-sys-shape-card: 28px;
+  --md-sys-shape-field: 16px;
+  --md-sys-shape-chip: 9999px;
+
+  --md-sys-motion-emphasized: cubic-bezier(0.2, 0, 0, 1);
+
+  --chip-undervikt-bg: rgba(59, 130, 246, 0.14);
+  --chip-undervikt-fg: #1D4ED8;
+  --chip-normalvikt-bg: rgba(34, 197, 94, 0.14);
+  --chip-normalvikt-fg: #15803D;
+  --chip-overvikt-bg: rgba(245, 158, 11, 0.16);
+  --chip-overvikt-fg: #B45309;
+  --chip-fetma1-bg: rgba(249, 115, 22, 0.15);
+  --chip-fetma1-fg: #C2410C;
+  --chip-fetma2-bg: rgba(239, 68, 68, 0.14);
+  --chip-fetma2-fg: #B91C1C;
+  --chip-fetma3-bg: rgba(153, 27, 27, 0.15);
+  --chip-fetma3-fg: #7F1D1D;
+}
+
+/* Material Design 3 Tokens — System Dark Mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-sys-color-surface: #141218;
+    --md-sys-color-surface-container: #211F26;
+    --md-sys-color-surface-container-highest: #36343B;
+    --md-sys-color-on-surface: #E6E0E9;
+    --md-sys-color-on-surface-variant: #CAC4D0;
+    --md-sys-color-outline: #938F99;
+    --md-sys-color-outline-variant: #49454F;
+    --md-sys-color-primary: #D0BCFF;
+
+    --md-sys-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
+
+    --chip-undervikt-bg: rgba(59, 130, 246, 0.22);
+    --chip-undervikt-fg: #93C5FD;
+    --chip-normalvikt-bg: rgba(34, 197, 94, 0.22);
+    --chip-normalvikt-fg: #86EFAC;
+    --chip-overvikt-bg: rgba(245, 158, 11, 0.22);
+    --chip-overvikt-fg: #FCD34D;
+    --chip-fetma1-bg: rgba(249, 115, 22, 0.22);
+    --chip-fetma1-fg: #FDBA74;
+    --chip-fetma2-bg: rgba(239, 68, 68, 0.22);
+    --chip-fetma2-fg: #FCA5A5;
+    --chip-fetma3-bg: rgba(153, 27, 27, 0.32);
+    --chip-fetma3-fg: #FECACA;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, Roboto, sans-serif;
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 20px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.bmi-card {
+  background-color: var(--md-sys-color-surface-container);
+  border-radius: var(--md-sys-shape-card);
+  box-shadow: var(--md-sys-elevation-1);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  padding: 32px 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.75rem;
+  letter-spacing: 0;
+  text-align: center;
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Semicircle Gauge */
+.gauge-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gauge-svg {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+.gauge-segment {
+  fill: none;
+  stroke-width: 22;
+  stroke-linecap: butt;
+  transition: opacity 260ms ease, filter 260ms ease;
+}
+
+.gauge-section[data-state="empty"] .gauge-segment {
+  opacity: 0.22;
+}
+
+.gauge-section[data-state="active"] .gauge-segment {
+  opacity: 0.55;
+}
+
+.gauge-section[data-state="active"] .gauge-segment.is-active {
+  opacity: 1;
+}
+
+.gauge-needle {
+  transform-origin: 160px 154px;
+  transform: rotate(-90deg);
+  opacity: 0;
+  transition: transform 420ms var(--md-sys-motion-emphasized), opacity 220ms ease;
+}
+
+.gauge-section[data-state="active"] .gauge-needle {
+  opacity: 1;
+}
+
+.needle-blade {
+  fill: var(--md-sys-color-on-surface);
+}
+
+.needle-pivot-outer {
+  fill: var(--md-sys-color-on-surface);
+}
+
+.needle-pivot-inner {
+  fill: var(--md-sys-color-surface-container);
+}
+
+/* Numeric Readout & Tonal Chip */
+.result-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 4px;
+  gap: 10px;
+}
+
+.bmi-value {
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-sys-color-on-surface);
+  transition: color 220ms ease;
+}
+
+.gauge-section[data-state="empty"] .bmi-value {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.category-slot {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: var(--md-sys-shape-chip);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.category-chip[data-category="undervikt"] {
+  background-color: var(--chip-undervikt-bg);
+  color: var(--chip-undervikt-fg);
+}
+
+.category-chip[data-category="normalvikt"] {
+  background-color: var(--chip-normalvikt-bg);
+  color: var(--chip-normalvikt-fg);
+}
+
+.category-chip[data-category="overvikt"] {
+  background-color: var(--chip-overvikt-bg);
+  color: var(--chip-overvikt-fg);
+}
+
+.category-chip[data-category="fetma1"] {
+  background-color: var(--chip-fetma1-bg);
+  color: var(--chip-fetma1-fg);
+}
+
+.category-chip[data-category="fetma2"] {
+  background-color: var(--chip-fetma2-bg);
+  color: var(--chip-fetma2-fg);
+}
+
+.category-chip[data-category="fetma3"] {
+  background-color: var(--chip-fetma3-bg);
+  color: var(--chip-fetma3-fg);
+}
+
+/* Material 3 Outlined Text Fields */
+.inputs-group {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.m3-field {
+  position: relative;
+  width: 100%;
+}
+
+.m3-input {
+  width: 100%;
+  min-height: 56px;
+  padding: 16px;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--md-sys-color-on-surface);
+  background-color: transparent;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-field);
+  outline: none;
+  appearance: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.m3-input:hover {
+  border-color: var(--md-sys-color-on-surface);
+}
+
+.m3-input:focus {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: inset 0 0 0 1px var(--md-sys-color-primary);
+}
+
+.m3-label {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0 4px;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--md-sys-color-on-surface-variant);
+  background-color: var(--md-sys-color-surface-container);
+  pointer-events: none;
+  transform-origin: left center;
+  transition:
+    top 160ms var(--md-sys-motion-emphasized),
+    transform 160ms var(--md-sys-motion-emphasized),
+    font-size 160ms var(--md-sys-motion-emphasized),
+    color 160ms ease;
+}
+
+.m3-input:focus + .m3-label,
+.m3-input:not(:placeholder-shown) + .m3-label {
+  top: 0;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.m3-input:focus + .m3-label {
+  color: var(--md-sys-color-primary);
+}
+
+/* Responsive adjustments for compact mobile viewports */
+@media (max-width: 440px) {
+  body {
+    padding: 16px;
+  }
+
+  .bmi-card {
+    padding: 28px 20px 28px;
+    border-radius: 24px;
+    gap: 20px;
+  }
+
+  .bmi-value {
+    font-size: 2.625rem;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .gauge-needle,
+  .gauge-segment,
+  .m3-label,
+  .m3-input,
+  .category-chip,
+  .bmi-value {
+    transition: none;
+  }
+}
