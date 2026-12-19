@@ -14,7 +14,7 @@ There is **no build step** (zero bundler or transpiler). However, **after every 
    - Run `node --check app.js` to confirm there are no JavaScript syntax errors.
    - Verify BMI calculations, decimal parsing (`.` and `,`), category boundaries, and edge cases (empty, zero, negative, extreme values).
 2. **Local Preview & Visual Verification**:
-   - Serve the project root locally (e.g., `python -m http.server 8080` or `npx serve .`) and open it in a browser.
+   - **Always start the local website server** after making a change (e.g., on `http://127.0.0.1:8765/`) and share the URL so the user can preview immediately.
    - Confirm there are no console or runtime errors, the gauge and needle update accurately on input, both desktop and mobile viewports render cleanly, and both Light Mode and Dark Mode have proper contrast.
 
 ## Deployment & Publishing Rule
