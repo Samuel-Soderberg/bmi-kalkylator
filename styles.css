@@ -1,39 +1,46 @@
 /* Material Design 3 Tokens — Light Default */
 :root {
-  --md-sys-color-surface: #FEF7FF;
-  --md-sys-color-surface-container: #FFFFFF;
-  --md-sys-color-surface-container-highest: #E6E0E9;
-  --md-sys-color-on-surface: #1D1B20;
-  --md-sys-color-on-surface-variant: #49454F;
-  --md-sys-color-outline: #79747E;
-  --md-sys-color-outline-variant: #CAC4D0;
-  --md-sys-color-primary: #6750A4;
+  --md-sys-color-surface: #E2E8F0;
+  --md-sys-color-surface-container: #F8FAFC;
+  --md-sys-color-surface-container-highest: #CBD5E1;
+  --md-sys-color-on-surface: #0F172A;
+  --md-sys-color-on-surface-variant: #475569;
+  --md-sys-color-outline: #94A3B8;
+  --md-sys-color-outline-variant: #CBD5E1;
+  --md-sys-color-primary: #2563EB;
 
-  --md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 6px 2px rgba(0, 0, 0, 0.05);
+  --md-sys-elevation-1: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.05);
   --md-sys-shape-card: 28px;
   --md-sys-shape-field: 16px;
   --md-sys-shape-chip: 9999px;
 
   --md-sys-motion-emphasized: cubic-bezier(0.2, 0, 0, 1);
 
-  --chip-undervikt-bg: rgba(59, 130, 246, 0.14);
-  --chip-undervikt-fg: #1D4ED8;
-  --chip-normalvikt-bg: rgba(34, 197, 94, 0.14);
-  --chip-normalvikt-fg: #15803D;
-  --chip-overvikt-bg: rgba(245, 158, 11, 0.16);
-  --chip-overvikt-fg: #B45309;
-  --chip-fetma1-bg: rgba(249, 115, 22, 0.15);
-  --chip-fetma1-fg: #C2410C;
-  --chip-fetma2-bg: rgba(239, 68, 68, 0.14);
-  --chip-fetma2-fg: #B91C1C;
-  --chip-fetma3-bg: rgba(153, 27, 27, 0.15);
+  --chip-undervikt-bg: #DBEAFE;
+  --chip-undervikt-fg: #1E40AF;
+  --chip-normalvikt-bg: #DCFCE7;
+  --chip-normalvikt-fg: #166534;
+  --chip-overvikt-bg: #FEF3C7;
+  --chip-overvikt-fg: #92400E;
+  --chip-fetma1-bg: #FFEDD5;
+  --chip-fetma1-fg: #9A3412;
+  --chip-fetma2-bg: #FEE2E2;
+  --chip-fetma2-fg: #991B1B;
+  --chip-fetma3-bg: #FECACA;
   --chip-fetma3-fg: #7F1D1D;
+
+  --scale-undervikt: #3B82F6;
+  --scale-normalvikt: #22C55E;
+  --scale-overvikt: #F59E0B;
+  --scale-fetma1: #F97316;
+  --scale-fetma2: #EF4444;
+  --scale-fetma3: #991B1B;
 
   --warning-bg: #FEF3C7;
   --warning-fg: #78350F;
-  --warning-border: rgba(180, 83, 9, 0.25);
-  --warning-btn-bg: rgba(180, 83, 9, 0.12);
-  --warning-btn-bg-hover: rgba(180, 83, 9, 0.2);
+  --warning-border: #F59E0B;
+  --warning-btn-bg: #FDE68A;
+  --warning-btn-bg-hover: #FCD34D;
 }
 
 /* Material Design 3 Tokens — System Dark Mode */
@@ -63,6 +70,13 @@
     --chip-fetma3-bg: rgba(153, 27, 27, 0.32);
     --chip-fetma3-fg: #FECACA;
 
+    --scale-undervikt: #3B82F6;
+    --scale-normalvikt: #22C55E;
+    --scale-overvikt: #F59E0B;
+    --scale-fetma1: #F97316;
+    --scale-fetma2: #EF4444;
+    --scale-fetma3: #DC2626;
+
     --warning-bg: rgba(245, 158, 11, 0.14);
     --warning-fg: #FDE68A;
     --warning-border: rgba(251, 191, 36, 0.28);
@@ -89,10 +103,10 @@ body {
   background-color: var(--md-sys-color-surface);
   color: var(--md-sys-color-on-surface);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   min-height: 100svh;
-  padding: 20px;
+  padding: clamp(20px, 6vh, 56px) 20px 32px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -142,8 +156,20 @@ body {
   fill: none;
   stroke-width: 22;
   stroke-linecap: butt;
-  transition: opacity 260ms ease, filter 260ms ease;
+  transform-origin: 160px 154px;
+  transform: scale(1);
+  transition:
+    opacity 260ms ease,
+    stroke-width 260ms var(--md-sys-motion-emphasized),
+    transform 260ms var(--md-sys-motion-emphasized);
 }
+
+.gauge-segment[data-category="undervikt"] { stroke: var(--scale-undervikt); }
+.gauge-segment[data-category="normalvikt"] { stroke: var(--scale-normalvikt); }
+.gauge-segment[data-category="overvikt"] { stroke: var(--scale-overvikt); }
+.gauge-segment[data-category="fetma1"] { stroke: var(--scale-fetma1); }
+.gauge-segment[data-category="fetma2"] { stroke: var(--scale-fetma2); }
+.gauge-segment[data-category="fetma3"] { stroke: var(--scale-fetma3); }
 
 .gauge-section[data-state="empty"] .gauge-segment {
   opacity: 0.22;
@@ -155,6 +181,19 @@ body {
 
 .gauge-section[data-state="active"] .gauge-segment.is-active {
   opacity: 1;
+  stroke-width: 29;
+  transform: scale(1.025);
+}
+
+@media (prefers-color-scheme: dark) {
+  .gauge-section[data-state="active"] .gauge-segment {
+    opacity: 0.28;
+  }
+
+  .gauge-section[data-state="active"] .gauge-segment.is-active {
+    opacity: 1;
+    filter: brightness(1.12);
+  }
 }
 
 .gauge-needle {
@@ -381,7 +420,7 @@ body {
 /* Responsive adjustments for compact mobile viewports */
 @media (max-width: 440px) {
   body {
-    padding: 16px;
+    padding: 16px 16px 24px;
   }
 
   .bmi-card {

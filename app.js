@@ -223,7 +223,11 @@ function initApp() {
     gaugeSvg.setAttribute('aria-label', `BMI ${formattedBmi}, ${category.label}`);
 
     segmentPaths.forEach((path, id) => {
-      path.classList.toggle('is-active', id === category.id);
+      const isActive = id === category.id;
+      path.classList.toggle('is-active', isActive);
+      if (isActive) {
+        segmentsGroup.appendChild(path);
+      }
     });
 
     const warning = getValueWarning(weight, height);
