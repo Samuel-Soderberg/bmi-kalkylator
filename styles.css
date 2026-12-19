@@ -28,6 +28,12 @@
   --chip-fetma2-fg: #B91C1C;
   --chip-fetma3-bg: rgba(153, 27, 27, 0.15);
   --chip-fetma3-fg: #7F1D1D;
+
+  --warning-bg: #FEF3C7;
+  --warning-fg: #78350F;
+  --warning-border: rgba(180, 83, 9, 0.25);
+  --warning-btn-bg: rgba(180, 83, 9, 0.12);
+  --warning-btn-bg-hover: rgba(180, 83, 9, 0.2);
 }
 
 /* Material Design 3 Tokens — System Dark Mode */
@@ -56,6 +62,12 @@
     --chip-fetma2-fg: #FCA5A5;
     --chip-fetma3-bg: rgba(153, 27, 27, 0.32);
     --chip-fetma3-fg: #FECACA;
+
+    --warning-bg: rgba(245, 158, 11, 0.14);
+    --warning-fg: #FDE68A;
+    --warning-border: rgba(251, 191, 36, 0.28);
+    --warning-btn-bg: rgba(245, 158, 11, 0.2);
+    --warning-btn-bg-hover: rgba(245, 158, 11, 0.3);
   }
 }
 
@@ -307,6 +319,63 @@ body {
 
 .m3-input:focus + .m3-label {
   color: var(--md-sys-color-primary);
+}
+
+/* Tonal Warning Banner & Swap Button */
+.warning-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background-color: var(--warning-bg);
+  color: var(--warning-fg);
+  border: 1px solid var(--warning-border);
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.warning-banner[hidden] {
+  display: none;
+}
+
+.warning-text {
+  margin: 0;
+}
+
+.swap-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: var(--md-sys-shape-chip);
+  background-color: var(--warning-btn-bg);
+  color: var(--warning-fg);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.swap-button[hidden] {
+  display: none;
+}
+
+.swap-button:hover {
+  background-color: var(--warning-btn-bg-hover);
+}
+
+.swap-button:focus-visible {
+  outline: 2px solid var(--warning-fg);
+  outline-offset: 2px;
+}
+
+.swap-icon {
+  flex-shrink: 0;
 }
 
 /* Responsive adjustments for compact mobile viewports */

@@ -17,7 +17,12 @@ There is **no build step** (zero bundler or transpiler). However, **after every 
    - Serve the project root locally (e.g., `python -m http.server 8080` or `npx serve .`) and open it in a browser.
    - Confirm there are no console or runtime errors, the gauge and needle update accurately on input, both desktop and mobile viewports render cleanly, and both Light Mode and Dark Mode have proper contrast.
 
+## Deployment & Publishing Rule
+- **Do NOT `git push` or deploy/publish to Cloudflare** (`wrangler deploy`) unless the user explicitly asks you to.
+- Always keep changes verified locally only until told to push or publish.
+- **Keep `GEMINI.md` tracked in Git** (never add it to `.gitignore`) so it is available when pulling the project on another PC.
+
 ## Deployment Target
-- **Platform**: **Cloudflare Pages** (static site, no server-side runtime or Functions required).
+- **Platform**: **Cloudflare Workers** (static assets via `wrangler.jsonc`, live URL: `https://bmi.berakna.workers.dev`).
 - **Build command**: *(none — leave empty)*
-- **Build output directory**: `.` (serves `index.html`, `styles.css`, and `app.js` directly from the repository root).
+- **Assets directory**: `.` (serves `index.html`, `styles.css`, and `app.js` directly from the repository root).

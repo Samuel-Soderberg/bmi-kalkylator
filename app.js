@@ -2,6 +2,10 @@
 
 const MIN_BMI = 12;
 const MAX_BMI = 45;
+const MIN_REASONABLE_WEIGHT = 20;
+const MAX_REASONABLE_WEIGHT = 350;
+const MIN_REASONABLE_HEIGHT = 100;
+const MAX_REASONABLE_HEIGHT = 250;
 const GAUGE_CX = 160;
 const GAUGE_CY = 154;
 const GAUGE_RADIUS = 124;
@@ -39,6 +43,57 @@ function parsePositiveDecimal(raw) {
 function calculateBmi(weightKg, heightCm) {
   const heightM = heightCm / 100;
   return weightKg / (heightM * heightM);
+}
+
+/**
+ * Checks whether weight (kg) and height (cm) fall within reasonable human ranges.
+ */
+function isReasonableWeight(weightKg) {
+  return weightKg >= MIN_REASONABLE_WEIGHT && weightKg <= MAX_REASONABLE_WEIGHT;
+}
+
+function isReasonableHeight(heightCm) {
+  return heightCm >= MIN_REASONABLE_HEIGHT && heightCm <= MAX_REASONABLE_HEIGHT;
+}
+
+/**
+ * Evaluates weight (kg) and height (cm) for unreasonable values and whether swapping fixes them.
+ * Returns null if both values are reasonable, otherwise { message, canSwap }.
+ */
+function getValueWarning(weightKg, heightCm) {
+  const weightOk = isReasonableWeight(weightKg);
+  const heightOk = isReasonableHeight(heightCm);
+
+  if (weightOk && heightOk) {
+    return null;
+  }
+
+  const swappedOk = isReasonableWeight(heightCm) && isReasonableHeight(weightKg);
+  if (swappedOk) {
+    return {
+      message: 'Ovanliga värden – de ser rimliga ut om de byter plats.',
+      canSwap: true
+    };
+  }
+
+  if (!weightOk && !heightOk) {
+    return {
+      message: 'Ovanliga värden. Kontrollera att du angett vikt i kg och längd i cm.',
+      canSwap: false
+    };
+  }
+
+  if (!weightOk) {
+    return {
+      message: 'Ovanlig vikt. Kontrollera att du angett vikten i kg.',
+      canSwap: false
+    };
+  }
+
+  return {
+    message: 'Ovanlig längd. Kontrollera att du angett längden i cm.',
+    canSwap: false
+  };
 }
 
 /**
@@ -99,6 +154,9 @@ function initApp() {
   const needleGroup = document.getElementById('gauge-needle');
   const bmiValueEl = document.getElementById('bmi-value');
   const bmiCategoryEl = document.getElementById('bmi-category');
+  const warningBannerEl = document.getElementById('value-warning');
+  const warningTextEl = document.getElementById('warning-text');
+  const swapBtnEl = document.getElementById('swap-btn');
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const segmentPaths = new Map();
@@ -127,6 +185,9 @@ function initApp() {
     bmiCategoryEl.textContent = '';
     delete bmiCategoryEl.dataset.category;
     gaugeSvg.setAttribute('aria-label', 'BMI-mätare: inget värde beräknat');
+    warningBannerEl.hidden = true;
+    swapBtnEl.hidden = true;
+    warningTextEl.textContent = '';
 
     segmentPaths.forEach((path) => path.classList.remove('is-active'));
   }
@@ -164,7 +225,25 @@ function initApp() {
     segmentPaths.forEach((path, id) => {
       path.classList.toggle('is-active', id === category.id);
     });
+
+    const warning = getValueWarning(weight, height);
+    if (warning) {
+      warningTextEl.textContent = warning.message;
+      swapBtnEl.hidden = !warning.canSwap;
+      warningBannerEl.hidden = false;
+    } else {
+      warningBannerEl.hidden = true;
+      swapBtnEl.hidden = true;
+      warningTextEl.textContent = '';
+    }
   }
+
+  swapBtnEl.addEventListener('click', () => {
+    const prevWeight = weightInput.value;
+    weightInput.value = heightInput.value;
+    heightInput.value = prevWeight;
+    update();
+  });
 
   weightInput.addEventListener('input', update);
   heightInput.addEventListener('input', update);
@@ -216,6 +295,9 @@ if (typeof module !== 'undefined' && module.exports) {
     bmiToAngle,
     getCategory,
     formatSwedishBmi,
+    isReasonableWeight,
+    isReasonableHeight,
+    getValueWarning,
     CATEGORIES,
     MIN_BMI,
     MAX_BMI
